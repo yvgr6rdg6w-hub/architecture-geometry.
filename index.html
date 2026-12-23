@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Геометрические формы и пропорции в архитектуре</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: #efe6d6;
+    color: #3a2f24;
+    line-height: 1.7;
+    font-size: 18px;
+    overflow-x: hidden;
+  }
+
+  header {
+    background: linear-gradient(135deg, #4a3b2a 0%, #5c4a35 50%, #6e5840 100%);
+    color: #f5ecd9;
+    padding: 90px 20px 70px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 48px, rgba(245,236,217,0.05) 48px, rgba(245,236,217,0.05) 49px),
+      repeating-linear-gradient(90deg, transparent, transparent 48px, rgba(245,236,217,0.05) 48px, rgba(245,236,217,0.05) 49px);
+    animation: gridDrift 24s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes gridDrift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(48px, 48px); }
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(245,236,217,0.14);
+    border-radius: 50%;
+    top: -160px;
+    right: -120px;
+    animation: spinSlow 40s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes spinSlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background-color: #f5ecd9;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.8); }
+    50% { opacity: 0.85; transform: scale(1.2); }
+  }
+
+  header h1 {
+    font-size: 2.6em;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    animation: riseIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  header p {
+    font-size: 1.15em;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0;
+    position: relative;
+    z-index: 2;
+    font-style: italic;
+    animation: riseIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+
+  @keyframes riseIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 0.88; transform: translateY(0); }
+  }
+
+  nav {
+    background-color: #e2d5bf;
+    padding: 18px 20px;
+    text-align: center;
+    border-bottom: 2px solid #c4b296;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(60,45,30,0.12);
+  }
+
+  nav a {
+    display: inline-block;
+    margin: 6px 10px;
+    color: #4a3b2a;
+    text-decoration: none;
+    font-size: 1em;
+    letter-spacing: 0.5px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    transition: background-color 0.35s, color 0.35s, transform 0.35s, box-shadow 0.35s;
+    cursor: pointer;
+    background-color: #f5ecd9;
+    border: 1px solid #c4b296;
+    font-family: inherit;
+  }
+
+  nav a:hover {
+    background-color: #6e5840;
+    color: #f5ecd9;
+    border-color: #6e5840;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(74,59,42,0.3);
+  }
+
+  nav a.active {
+    background-color: #6e5840;
+    color: #f5ecd9;
+    border-color: #6e5840;
+    animation: pulseActive 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulseActive {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(110,88,64,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(110,88,64,0); }
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px 20px;
+  }
+
+  section {
+    margin-bottom: 70px;
+    padding: 35px 30px;
+    background-color: #fbf6ec;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(60,45,30,0.08);
+    border-left: 6px solid #8a6f4d;
+    scroll-margin-top: 30px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  section.visible:hover {
+    box-shadow: 0 14px 34px rgba(74,59,42,0.15);
+  }
+
+  section h2 {
+    font-size: 1.8em;
+    font-weight: normal;
+    color: #5c4a35;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    border-bottom: 2px solid #e2d5bf;
+    padding-bottom: 12px;
+    position: relative;
+  }
+
+  section h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 2px;
+    width: 0;
+    background-color: #8a6f4d;
+    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  section.visible h2::after {
+    width: 100%;
+  }
+
+  .photo-wrap {
+    position: relative;
+    margin: 10px 0 22px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(60,45,30,0.15);
+    background-color: #e2d5bf;
+  }
+
+  .photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .photo-wrap:hover .photo {
+    transform: scale(1.02);
+  }
+
+  .proportion-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .proportion-lines::before {
+    content: "";
+    position: absolute;
+    left: 61.8%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, rgba(255,214,102,0.85), transparent);
+    animation: lineGrow 2s ease-out forwards;
+    transform-origin: top;
+  }
+
+  .proportion-lines::after {
+    content: "";
+    position: absolute;
+    top: 61.8%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(255,214,102,0.85), transparent);
+    animation: lineGrowX 2s ease-out 0.3s forwards;
+  }
+
+  @keyframes lineGrow {
+    0% { transform: scaleY(0); opacity: 0; }
+    100% { transform: scaleY(1); opacity: 1; }
+  }
+
+  @keyframes lineGrowX {
+    0% { transform: scaleX(0); opacity: 0; }
+    100% { transform: scaleX(1); opacity: 1; }
+  }
+
+  .photo-label {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background-color: rgba(74,59,42,0.85);
+    color: #f5ecd9;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    letter-spacing: 0.5px;
+    z-index: 2;
+  }
+
+  .short-desc {
+    font-style: italic;
+    color: #6b5d4f;
+    background-color: #f0e6d4;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 0 0 20px 0;
+    font-size: 0.95em;
+    border-left: 3px solid #c4b296;
+  }
+
+  section p {
+    margin-bottom: 14px;
+    text-align: justify;
+  }
+
+  .analysis-block {
+    background: linear-gradient(135deg, #f5ecd9, #e8dbc3);
+    border: 1px solid #d4c2a4;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .analysis-block::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    animation: sheen 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes sheen {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+  }
+
+  .analysis-block h3 {
+    color: #5c4a35;
+    font-size: 1.15em;
+    margin-bottom: 12px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+  }
+
+  .analysis-block p {
+    font-size: 0.97em;
+    margin-bottom: 10px;
+  }
+
+  .analysis-block p strong {
+    color: #4a3b2a;
+    font-weight: bold;
+  }
+
+  .ratio-visual {
+    display: flex;
+    height: 24px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 16px 0;
+    border: 1px solid #d4c2a4;
+  }
+
+  .ratio-visual span {
+    display: block;
+    height: 100%;
+  }
+
+  .ratio-visual .gold-a {
+    background: linear-gradient(135deg, #4a3b2a, #6e5840);
+    flex: 618;
+  }
+
+  .ratio-visual .gold-b {
+    background: linear-gradient(135deg, #d4a017, #f0c040);
+    flex: 382;
+  }
+
+  footer {
+    background: linear-gradient(135deg, #4a3b2a, #6e5840);
+    color: #f5ecd9;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.95em;
+    opacity: 0.92;
+    position: relative;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(245,236,217,0.1);
+    border-radius: 50%;
+    bottom: -180px;
+    left: -100px;
+    animation: spinSlow 30s linear infinite reverse;
+  }
+
+  footer .stars {
+    z-index: 0;
+  }
+
+  footer p { margin-bottom: 6px; position: relative; z-index: 2; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.7em; }
+    section { padding: 25px 18px; }
+    section h2 { font-size: 1.4em; }
+    body { font-size: 16px; }
+    nav a { margin: 4px 4px; padding: 8px 12px; font-size: 0.9em; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="stars" id="starsHeader"></div>
+  <h1>Геометрические формы и пропорции в архитектуре</h1>
+  <p>От античной гармонии до современных криволинейных решений</p>
+</header>
+
+<nav id="menu">
+  <a href="#parthenon" data-target="parthenon">Парфенон</a>
+  <a href="#pantheon" data-target="pantheon">Римский Пантеон</a>
+  <a href="#shukhov" data-target="shukhov">Шуховская башня</a>
+  <a href="#guggenheim" data-target="guggenheim">Музей Гуггенхайма</a>
+</nav>
+
+<main>
+
+  <section id="parthenon">
+    <h2>Парфенон</h2>
+    <div class="photo-wrap">
+      <img class="photo" src="https://images.weserv.nl/?url=i.ibb.co/RGKDY8LB/IMG-5488.jpg" alt="Парфенон в Афинах" onerror="this.src='https://i.ibb.co/RGKDY8LB/IMG-5488.jpg'">
+      <div class="proportion-lines"></div>
+      <span class="photo-label">золотое сечение 1,618</span>
+    </div>
+    <p class="short-desc">Парфенон возведён в Афинах в 447–438 годах до нашей эры. Дорический периптер размером 69,5 на 30,9 метра с восемью колоннами по фасаду. Строили Иктин и Калликрат. Фасад вписан в золотое сечение.</p>
+    <div class="ratio-visual">
+      <span class="gold-a"></span>
+      <span class="gold-b"></span>
+    </div>
+    <div class="analysis-block">
+      <h3>Геометрические формы</h3>
+      <p>В основе плана лежит вытянутый прямоугольник. Главный фасад вписывается в прямоугольник, увенчанный равнобедренным треугольником фронтона. Колонны представляют собой усечённые конусы с лёгким утолщением в средней части (энтазисом) для коррекции оптических искажений.</p>
+      <h3>Пропорции и симметрия</h3>
+      <p>Здание обладает строгой зеркальной симметрией главного фасада. Отношение ширины фасада к его полной высоте (вместе с фронтоном) составляет примерно 1,618 : 1, то есть фасад вписывается в золотой прямоугольник. Членение портика и расположение колонн подчинено единому модулю — диаметру основания колонны.</p>
+      <h3>Роль геометрии</h3>
+      <p>Сочетание горизонтальных балок и вертикальных колонн создаёт уравновешенную стоечно-балочную систему, а золотое сечение обеспечивает эталонную зрительную гармонию.</p>
+    </div>
+    <p class="figure-note">Парфенон демонстрирует, как строгая геометрия, золотое сечение и оптические поправки рождают ощущение легкости и естественности.</p>
+  </section>
+
+  <section id="pantheon">
+    <h2>Римский Пантеон</h2>
+    <div class="photo-wrap">
+      <img class="photo" src="https://images.weserv.nl/?url=i.ibb.co/czqWDF2/IMG-5489.jpg" alt="Римский Пантеон" onerror="this.src='https://i.ibb.co/czqWDF2/IMG-5489.jpg'">
+      <div class="proportion-lines"></div>
+      <span class="photo-label">диаметр равен высоте 1 к 1</span>
+    </div>
+    <p class="short-desc">Пантеон возведён в Риме в 126 году нашей эры при Адриане. Ротонда диаметром 43,3 метра перекрыта полусферическим куполом с окулюсом 9 метров. Диаметр равен высоте, внутрь вписывается сфера.</p>
+    <div class="ratio-visual">
+      <span class="gold-a" style="flex:1"></span>
+      <span class="gold-b" style="flex:1"></span>
+    </div>
+    <div class="analysis-block">
+      <h3>Геометрические формы</h3>
+      <p>Здание представляет собой сочетание двух простых объёмов — цилиндра (ротонды) и полусферы (купола), к которым пристроен классический прямоугольный портик с треугольным фронтоном.</p>
+      <h3>Пропорции и симметрия</h3>
+      <p>Имеет центрально-осевую симметрию. Главная пропорциональная закономерность Пантеона — равенство диаметра основания купола и общей высоты здания от пола до окулюса (светового отверстия в центре купола): оба размера составляют 43,3 метра. Таким образом, во внутреннее пространство Пантеона можно идеально вписать шар диаметром 43,3 м.</p>
+      <h3>Роль геометрии</h3>
+      <p>Сферическая форма купола и ступенчатое уменьшение толщины бетона к вершине позволили создать крупнейший в мире неармированный бетонный купол, который стоит почти две тысячи лет.</p>
+    </div>
+    <p class="figure-note">Пантеон показывает, как простые геометрические тела — круг, цилиндр, сфера — создают монументальное и гармоничное пространство.</p>
+  </section>
+
+  <section id="shukhov">
+    <h2>Шуховская башня на Шабаловке</h2>
+    <div class="photo-wrap">
+      <img class="photo" src="https://images.weserv.nl/?url=i.ibb.co/nsK2JbmP/IMG-5490.jpg" alt="Шуховская башня на Шабаловке" onerror="this.src='https://i.ibb.co/nsK2JbmP/IMG-5490.jpg'">
+      <div class="proportion-lines"></div>
+      <span class="photo-label">гиперболоид 1 к 4</span>
+    </div>
+    <p class="short-desc">Шуховская башня построена в Москве в 1922 году. Высота 160 метров, шесть секций-гиперболоидов из прямых стальных стержней. Сетчатая конструкция устойчива к ветру при минимальном расходе металла.</p>
+    <div class="ratio-visual">
+      <span class="gold-a" style="flex:4"></span>
+      <span class="gold-b" style="flex:1"></span>
+    </div>
+    <div class="analysis-block">
+      <h3>Геометрические формы</h3>
+      <p>Башня состоит из шести поставленных друг на друга секций, каждая из которых имеет форму однополостного гиперболоида вращения. Примечательно, что эта криволинейная поверхность образована исключительно прямыми стальными стержнями, пересекающимися под углом и образующими жёсткую треугольно-ромбическую решётку.</p>
+      <h3>Пропорции и симметрия</h3>
+      <p>Сооружение обладает осевой симметрией вращения. Высота секций закономерно уменьшается снизу вверх, создавая плавный сужающийся силуэт.</p>
+      <h3>Роль геометрии</h3>
+      <p>Сетчатый гиперболоид обладает огромной жёсткостью при минимальном расходе металла и низкой ветровой нагрузке (ветер свободно проходит сквозь ячейки сетки). Здесь геометрия напрямую определяет инженерную эффективность.</p>
+    </div>
+    <p class="figure-note">Шуховская башня демонстрирует, как математическая геометрия гиперболоида становится основой инженерного решения и архитектурной выразительности.</p>
+  </section>
+
+  <section id="guggenheim">
+    <h2>Музей Гуггенхайма в Бильбао</h2>
+    <div class="photo-wrap">
+      <img class="photo" src="https://images.weserv.nl/?url=i.ibb.co/SwHJ0ghH/IMG-5491.jpg" alt="Музей Гуггенхайма в Бильбао" onerror="this.src='https://i.ibb.co/SwHJ0ghH/IMG-5491.jpg'">
+      <div class="proportion-lines"></div>
+      <span class="photo-label">асимметрия и кривые</span>
+    </div>
+    <p class="short-desc">Музей Гуггенхайма открыт в Бильбао в 1997 году. Архитектор Фрэнк Гери. Титановые панели толщиной 0,38 миллиметра покрывают около 24 тысяч квадратных метров. Атриум высотой 50 метров, форма асимметрична.</p>
+    <div class="ratio-visual">
+      <span class="gold-a" style="flex:3"></span>
+      <span class="gold-b" style="flex:2"></span>
+    </div>
+    <div class="analysis-block">
+      <h3>Геометрические формы</h3>
+      <p>На первый взгляд здание кажется хаотичным набором изогнутых лент и волн, лишённым привычных прямых углов. Однако при компьютерном анализе его формы раскладываются на комбинацию криволинейных поверхностей (сплайнов и поверхностей двойной кривизны), сгруппированных вокруг центрального вертикального ядра-атриума.</p>
+      <h3>Пропорции и симметрия</h3>
+      <p>Классическая зеркальная симметрия отсутствует — применена сложная динамическая асимметрия. При этом соблюдены масштабные пропорции по отношению к городской застройке и реке: высота центрального объёма уравновешена протяжёнными горизонтальными галереями, а внутренний атриум сохраняет чёткую вертикальную ось.</p>
+      <h3>Роль геометрии</h3>
+      <p>Сложная пространственная геометрия стала возможной только благодаря компьютерным расчётам (программа CATIA), которые позволили разбить изогнутые поверхности на тысячи плоских и слегка изогнутых титановых панелей.</p>
+    </div>
+    <p class="figure-note">Музей Гуггенхайма показывает, как современные технологии позволяют работать с геометрией, которая ранее была невозможна в архитектуре.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="stars" id="starsFooter"></div>
+  <p>Автор Михаил Боргояков</p>
+</footer>
+
+<script>
+  document.querySelectorAll('#menu a').forEach(function(link) {
+    link.addEventListener('click', function(event) {
+      event.preventDefault();
+      var targetId = this.getAttribute('data-target');
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('#menu a').forEach(function(l) {
+          l.classList.remove('active');
+        });
+        this.classList.add('active');
+      }
+    });
+  });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('section').forEach(function(section) {
+    observer.observe(section);
+  });
+
+  function createStars(containerId, count) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    for (var i = 0; i < count; i++) {
+      var star = document.createElement('span');
+      star.className = 'star';
+      var size = Math.random() * 2.5 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = (Math.random() * 4) + 's';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      container.appendChild(star);
+    }
+  }
+
+  createStars('starsHeader', 70);
+  createStars('starsFooter', 40);
+</script>
+
+</body>
+</html>
